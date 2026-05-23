@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Studier</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="menu-toggle" onclick="toggleMenu()">MENY</div>
+
+    <nav class="sidebar" id="sidebar">
+      <a href="index.html" class="nav-link">Muskler</a>
+      <a href="rutiner.html" class="nav-link">Rutiner</a>
+      <a href="studier.html" class="nav-link">Studier</a>
+    </nav>
+
+    <div class="content">
+      <div class="header-section">
+        <h1>Vetenskapliga Studier</h1>
+        <p>Forskning kring muskelhypertrofi och träning.</p>
+      </div>
+
+      <div class="study-card">
+        <h2>Is there a minimum intensity threshold for hypertrophy?</h2>
+        <div class="study-meta">Schoenfeld, B. J., et al. (2021)</div>
+        <p>
+          Resultaten visar att så länge man tränar nära eller till
+          muskelfunktionellt misslyckande (failure), är muskeltillväxten
+          jämförbar mellan laster så låga som 30% av 1RM upp till 80% av 1RM.
+        </p>
+        <a
+          href="https://pubmed.ncbi.nlm.nih.gov/"
+          target="_blank"
+          class="study-link"
+          >Läs på PubMed →</a
+        >
+      </div>
+
+      <div class="study-card">
+        <h2>Dose-response relationship of weekly training volume</h2>
+        <div class="study-meta">Schoenfeld, B. J., et al. (2017)</div>
+        <p>
+          Forskarna fann ett tydligt dos-respons-förhållande där högre
+          veckovolym ledde till större muskelmassa. Ett minimum av 10+ set per
+          muskelgrupp per vecka rekommenderas.
+        </p>
+        <a
+          href="https://pubmed.ncbi.nlm.nih.gov/"
+          target="_blank"
+          class="study-link"
+          >Läs på PubMed →</a
+        >
+      </div>
+
+      <div class="study-card">
+        <h2>ISSN Position Stand: protein and exercise</h2>
+        <div class="study-meta">Jäger, R., et al. (2017)</div>
+        <p>
+          För att maximera muskelproteinsyntesen (MPS) rekommenderas ett dagligt
+          intag på mellan 1.4 till 2.0 gram protein per kilogram kroppsvikt.
+        </p>
+        <a
+          href="https://pubmed.ncbi.nlm.nih.gov/"
+          target="_blank"
+          class="study-link"
+          >Läs på PubMed →</a
+        >
+      </div>
+    </div>
+
+    <script>
+      // ändrar mellan öppen och stängd meny
+      function toggleMenu() {
+        document.getElementById("sidebar").classList.toggle("open");
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Muskler</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="menu-toggle" onclick="toggleMenu()">MENY</div>
+
+    <nav class="sidebar" id="sidebar">
+      <a href="index.html" class="nav-link"> Muskler</a>
+      <a href="rutiner.html" class="nav-link"> Rutiner </a>
+      <a href="studier.html" class="nav-link"> Studier</a>
+    </nav>
+
+    <div class="content">
+      <div class="main-grid">
+        <div
+          class="muscleinfo"
+          onclick="openRightBox('Bröst', 'Här är övningar för bröst...')"
+        >
+          Bröst
+        </div>
+        <div
+          class="muscleinfo"
+          onclick="openRightBox('Rygg', 'Här är övningar för rygg...')"
+        >
+          Rygg
+        </div>
+        <div
+          class="muscleinfo"
+          onclick="openRightBox('Axlar', 'Här är övningar för axlar...')"
+        >
+          Axlar
+        </div>
+        <div
+          class="muscleinfo"
+          onclick="openRightBox('Ben', 'Här är övningar för ben...')"
+        >
+          Ben
+        </div>
+        <div
+          class="muscleinfo"
+          onclick="openRightBox('Armar', 'Här är övningar för armar...')"
+        >
+          Armar
+        </div>
+        <div
+          class="muscleinfo"
+          onclick="openRightBox('Mage', 'Här är övningar för mage...')"
+        >
+          Mage
+        </div>
+      </div>
+
+      <div id="sideInfo" class="side-info-panel">
+        <!-- Knap som kallar på functionen för att öppna och stänga menyn -->
+        <button onclick="closeBox()">X</button>
+        <h2 id="infoTitle"></h2>
+        <p id="infoText"></p>
+      </div>
+    </div>
+    <script>
+      // ändrar mellan öppen och stängd meny
+      function toggleMenu() {
+        document.getElementById("sidebar").classList.toggle("open");
+      }
+      // Function som tar in titel och information för att öppna en informations panel där det den tar in som titel blir titel på panelen och informationen står under
+      // Informationen ändras även om lådan är fortfarande öppen
+      function openRightBox(titel, beskrivning) {
+        const panel = document.getElementById("sideInfo");
+        const tittelTag = document.getElementById("infoTitle");
+        const textTag = document.getElementById("infoText");
+
+        tittelTag.innerText = titel;
+        textTag.innerText = beskrivning;
+
+        panel.classList.add("show");
+      }
+      // function för att stänga panelen
+      function closeBox() {
+        document.getElementById("sideInfo").classList.remove("show");
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Träningsrutiner</title>
+    <link rel="stylesheet" href="rutiner.css" />
+  </head>
+  <body>
+    <div class="menu-toggle" onclick="toggleMenu()">MENY</div>
+
+    <nav class="sidebar" id="sidebar">
+      <a href="index.html" class="nav-link"> Muskler</a>
+      <a href="rutiner.html" class="nav-link"> Rutiner </a>
+      <a href="studier.html" class="nav-link"> Studier</a>
+    </nav>
+
+    <div class="content">
+      <div class="main-grid">
+        <div
+          class="muscleinfo"
+          onclick="
+            openRightBox(
+              'PPL (Push/Pull/Legs)',
+              'Klassiskt upplägg där du delar upp kroppen efter rörelser:\n\n• PUSH: Bröst, axlar och triceps.\n• PULL: Rygg, baksida axlar och biceps.\n• LEGS: Kvadriceps, baksida lår och vader.\n\nKörs ofta 3 till 6 dagar i veckan.',
+            )
+          "
+        >
+          Push / Pull / Legs
+        </div>
+
+        <div
+          class="muscleinfo"
+          onclick="
+            openRightBox(
+              'Arnold Split',
+              'Klassisk split populariserad av Arnold Schwarzenegger:\n\n• DAG 1: Bröst och Rygg (antagonistiska superset fungerar grymt här).\n• DAG 2: Axlar och Armar (biceps/triceps).\n• DAG 3: Ben och Mage.\n\nGer extremt bra pump och armfokus!',
+            )
+          "
+        >
+          Arnold Split
+        </div>
+
+        <div
+          class="muscleinfo"
+          onclick="
+            openRightBox(
+              'Upper / Lower',
+              'Perfekt för dig som vill träna igenom kroppen 4 dagar i veckan:\n\n• UPPER: Hela överkroppen (Bröst, rygg, axlar, armar).\n• LOWER: Hela underkroppen (Knäböj, marklyft, vader och mage).\n\nOptimalt för balanserad frekvens och bra återhämtning.',
+            )
+          "
+        >
+          Upper / Lower
+        </div>
+      </div>
+
+      <div id="sideInfo" class="side-info-panel">
+        <!-- Knap som kallar på functionen för att öppna och stänga menyn -->
+        <button onclick="closeBox()">X</button>
+        <h2 id="infoTitle"></h2>
+        <p id="infoText"></p>
+      </div>
+    </div>
+    <script>
+      // ändrar mellan öppen och stängd meny
+      function toggleMenu() {
+        document.getElementById("sidebar").classList.toggle("open");
+      }
+      // Function som tar in titel och information för att öppna en informations panel där det den tar in som titel blir titel på panelen och informationen står under
+      // Informationen ändras även om lådan är fortfarande öppen
+      function openRightBox(titel, beskrivning) {
+        const panel = document.getElementById("sideInfo");
+        const tittelTag = document.getElementById("infoTitle");
+        const textTag = document.getElementById("infoText");
+
+        tittelTag.innerText = titel;
+        textTag.innerText = beskrivning;
+
+        panel.classList.add("show");
+      }
+      // function för att stänga panelen
+      function closeBox() {
+        document.getElementById("sideInfo").classList.remove("show");
+      }
+    </script>
+  </body>
+</html>
